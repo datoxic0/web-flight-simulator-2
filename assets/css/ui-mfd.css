@@ -1,0 +1,316 @@
+/* MFD Headers */
+.mfd-header {
+    height: 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #e0e0e0;
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    .mfd-header {
+        padding: 0 4px;
+        height: 36px;
+        font-size: 11px;
+    }
+    .mfd-label span:last-child { display: none; } 
+    /* KEEP EFB TEXT VISIBLE AS BUTTON */
+    /* .mfd-title-text { display: none; } */ 
+    
+    .mfd-btn {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 14px;
+    }
+    
+    /* Reduce EFB Label padding on mobile */
+    #efb-header-label {
+        padding: 0 4px !important;
+        min-width: 40px !important;
+    }
+}
+
+.mfd-label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    overflow: hidden; /* Prevent label from expanding too much */
+    white-space: nowrap;
+}
+
+.mfd-controls {
+    display: flex;
+    gap: 4px;
+    pointer-events: auto !important;
+    flex-shrink: 0; /* Ensure controls don't shrink */
+}
+
+.mfd-btn {
+    background: rgba(255, 255, 255, 0.05); /* Transparent background */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    color: #c9d1d9;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px; /* Larger icon font */
+    padding: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 32px; /* Fixed square size */
+    height: 32px;
+    min-width: 32px; /* Override previous min-width */
+    font-weight: bold;
+    transition: all 0.2s;
+    pointer-events: auto !important;
+    z-index: 100;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    line-height: 1;
+    backdrop-filter: blur(2px);
+}
+.mfd-btn:hover { 
+    background: rgba(88, 166, 255, 0.2); 
+    color: #fff; 
+    border-color: #58a6ff; 
+    box-shadow: 0 0 8px rgba(88, 166, 255, 0.4); 
+}
+.mfd-btn.active { 
+    background: rgba(31, 111, 235, 0.6); 
+    color: #fff; 
+    border-color: #1f6feb; 
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3); 
+}
+.mfd-btn.highlight { 
+    background: rgba(35, 134, 54, 0.6); 
+    color: #fff; 
+    border-color: #2ea043; 
+}
+.mfd-btn.highlight:hover { 
+    background: #2ea043; 
+    box-shadow: 0 0 8px rgba(46, 160, 67, 0.6);
+}
+
+/* Center Button Specifics */
+#map-btn-ctr { width: 32px; padding: 0; font-size: 16px; }
+#map-btn-ctr.inactive { color: #666; border-color: #444; background: #161616; }
+
+.mfd-screen {
+    flex: 1;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Expanded Map Mode (EFB Style) */
+.mfd-expanded {
+    position: fixed !important;
+    top: 5vh !important;
+    bottom: 5vh !important;
+    left: 5vw !important;
+    right: 5vw !important;
+    width: 90vw !important;
+    height: 90vh !important;
+    z-index: 10000 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 0 1px rgba(88, 166, 255, 0.3) !important;
+    border: none !important;
+    background: #0d1117 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    pointer-events: auto !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    margin: 0 !important;
+    order: 0 !important;
+    transform-origin: center;
+    animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.mfd-expanded .mfd-header {
+    padding: 0 20px !important;
+    height: 60px;
+    font-size: 16px;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+}
+
+.mfd-expanded .mfd-controls {
+    gap: 12px !important;
+}
+
+.mfd-expanded .mfd-btn {
+    font-size: 12px;
+    padding: 8px 16px;
+    height: 36px;
+    border-radius: 6px;
+}
+
+/* ECAM / Engine Gauge Styles */
+.ecam-msg-area {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-family: 'Share Tech Mono';
+    font-size: 10px;
+    min-height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: rgba(0,0,0,0.2);
+}
+
+.ecam-gauge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding: 6px 12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    border-left: 2px solid #00ff88;
+    border-radius: 0 4px 4px 0;
+}
+
+.ecam-label {
+    width: 35px;
+    color: #00ccff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.ecam-gauge {
+    flex: 1;
+    height: 6px;
+    background: #0a0a0a;
+    margin: 0 8px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid #333;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.ecam-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00ff00, #aaff00);
+    transition: width 0.1s linear, background 0.2s;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
+}
+
+.ecam-value {
+    width: 40px;
+    text-align: right;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Share Tech Mono';
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255,255,255,0.2);
+}
+
+.msg-info { 
+    color: #00ff00; 
+    margin-bottom: 2px; 
+    padding: 2px 8px; 
+    border-left: 2px solid #00ff00; 
+    background: rgba(0, 255, 0, 0.05);
+    font-weight: bold;
+}
+.msg-warn { 
+    color: #ffaa00; 
+    margin-bottom: 2px; 
+    font-weight: bold; 
+    padding: 2px 8px; 
+    border-left: 2px solid #ffaa00; 
+    background: rgba(255, 170, 0, 0.1);
+}
+.msg-crit { 
+    color: #ff3333; 
+    margin-bottom: 2px; 
+    font-weight: 900; 
+    animation: flash 0.5s infinite; 
+    padding: 2px 8px; 
+    border-left: 2px solid #ff3333; 
+    background: rgba(255, 0, 0, 0.2);
+}
+
+/* Engine Display (MFD Left Top) */
+.eng-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    font-family: 'Share Tech Mono';
+    color: #e0e0e0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.eng-row:last-child { border-bottom: none; }
+
+.eng-label {
+    font-size: 10px;
+    color: #8899aa;
+}
+
+.eng-val { 
+    font-weight: bold; 
+    font-size: 14px;
+    color: #00ff88;
+    text-shadow: 0 0 5px rgba(0,255,100,0.3); 
+}
+
+#efb-header-label:hover {
+    background: rgba(88, 166, 255, 0.2) !important;
+}
+#efb-header-label:active {
+    background: rgba(88, 166, 255, 0.4) !important;
+}
+
+/* Center Glass Panel */
+#mfd-center {
+    order: 2;
+    width: 45%;
+    height: 100%;
+    background: rgba(0, 15, 30, 0.25); 
+    border: 1px solid rgba(100, 200, 255, 0.15);
+    box-shadow: 0 0 40px rgba(0, 150, 255, 0.05);
+    border-radius: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    pointer-events: none; /* Let clicks pass through to 3D world if needed, but children override */
+}
+
+#mfd-center > * {
+    pointer-events: auto; /* Re-enable for children */
+}
+
+/* Dashboard Modes */
+.dashboard-cinematic .mfd-panel#mfd-left,
+.dashboard-cinematic .mfd-panel#mfd-right,
+.dashboard-cinematic .mfd-panel#mfd-top,
+.dashboard-cinematic .mfd-panel#mfd-bottom {
+    /* Add any specific styles for cinematic dashboard panels */
+}
+
+/* Add any additional styles for other dashboard modes */
+
+

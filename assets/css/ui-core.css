@@ -1,0 +1,384 @@
+/* --- MILITARY UI LAYER --- */
+#ui-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 2px, 6px 100%;
+}
+
+#ui-layer > * {
+    pointer-events: auto;
+}
+
+/* --- TOP HUD BAR --- */
+#top-hud-bar {
+    position: absolute;
+    top: 0; left: 0; width: 100%;
+    height: 40px; /* Compact height */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: rgba(10, 10, 12, 0.85);
+    z-index: 200;
+    pointer-events: none; /* Container ignores clicks */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.hud-group {
+    display: flex;
+    gap: 4px;
+    pointer-events: auto; /* Buttons accept clicks */
+    align-items: center;
+}
+
+.hud-group.left { flex: 0 0 auto; }
+.hud-group.center { flex: 1; justify-content: center; }
+.hud-group.right { flex: 0 0 auto; justify-content: flex-end; }
+
+/* Button Styles */
+.hud-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ccc;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 4px;
+    height: 28px; /* Compact button height */
+    padding: 0 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hud-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-color: #fff;
+}
+
+.hud-btn.active {
+    background: #0077cc;
+    border-color: #44aaff;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(0, 119, 204, 0.5);
+}
+
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+}
+
+.text-btn { min-width: auto; }
+
+/* --- RESPONSIVE LOGIC --- */
+
+/* Default: Desktop Mode (Show Everything) */
+.desktop-only { display: flex; }
+.mobile-only { display: none !important; }
+
+/* Tablet Mode: Shrink text, keep buttons */
+@media (max-width: 1000px) {
+    .btn-lbl { display: none; } /* Hide text labels, keep icons */
+    .hud-btn { width: 32px; padding: 0; justify-content: center; }
+    .hud-btn .icon { margin: 0; }
+    
+    #top-hud-bar { padding: 0 4px; }
+}
+
+/* Phone Mode: Hamburger Menu (< 400px) */
+@media (max-width: 400px) {
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex !important; }
+    
+    /* Enlarge touch targets for remaining icons */
+    .hud-btn { width: 40px; height: 40px; font-size: 18px; } 
+    #top-hud-bar { height: 50px; }
+}
+
+/* --- MOBILE DRAWER (Popup Menu) --- */
+#hud-mobile-drawer {
+    position: absolute;
+    top: 52px; /* Just below bar */
+    right: 5px;
+    width: auto;
+    background: transparent; /* No fullscreen blur/backdrop */
+    z-index: 2000;
+    display: none;
+    pointer-events: none; 
+}
+
+#hud-mobile-drawer.active {
+    display: flex;
+    pointer-events: auto;
+}
+
+.drawer-content {
+    background: rgba(15, 18, 22, 0.98);
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    /* Ensure buttons are clickable */
+    pointer-events: auto;
+}
+
+.drawer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.drawer-btn {
+    height: 40px;
+    justify-content: flex-start;
+    padding-left: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    text-align: left;
+    width: 100%;
+    font-size: 14px;
+}
+.drawer-btn:hover { background: rgba(255,255,255,0.1); }
+
+/* Overlays that should pass through clicks */
+#controls-overlay, 
+#master-warning, 
+#dashboard, 
+#mobile-controls {
+    pointer-events: none;
+}
+
+#mobile-controls > *, 
+#view-controls > * {
+    pointer-events: auto;
+}
+
+/* Specific Button Colors */
+#ap-toggle-btn.active { background: #32D74B; color: #000; box-shadow: 0 0 15px rgba(50, 215, 75, 0.4); }
+#speed-lock-btn.active { background: #64D2FF; color: #000; box-shadow: 0 0 15px rgba(100, 210, 255, 0.4); }
+#learning-btn.active { background: #BF5AF2; color: #fff; box-shadow: 0 0 15px rgba(191, 90, 242, 0.4); }
+#radio-toggle-btn.active { background: #FFD60A; color: #000; box-shadow: 0 0 15px rgba(255, 214, 10, 0.4); }
+
+/* Master Warning */
+#master-warning {
+    position: absolute;
+    top: 15%; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 59, 48, 0.9);
+    color: #fff;
+    font-weight: 900;
+    font-size: 24px;
+    padding: 10px 40px;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    display: none;
+    animation: flash 0.2s infinite alternate;
+    z-index: 100;
+}
+@keyframes flash { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* View Change / Flash Message Overlay */
+.flash-message {
+    position: absolute;
+    top: 12%; /* Slightly below top bar */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #00ff00;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+    background: rgba(0, 20, 0, 0.8);
+    padding: 6px 20px;
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 5000; /* Very high priority */
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    animation: flashFade 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes flashFade {
+    0% { opacity: 0; transform: translate(-50%, -10px); }
+    10% { opacity: 1; transform: translate(-50%, 0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 5px); }
+}
+
+/* Radio Container (SoundCloud) */
+#radio-container {
+    position: absolute;
+    top: 40px; /* Below top bar */
+    right: 0;
+    width: 300px;
+    transform: scale(0.6); /* Reduced size */
+    transform-origin: top right;
+    z-index: 2500;
+    display: none;
+    border-radius: 0 0 0 10px;
+    overflow: hidden;
+    box-shadow: none; /* Seamless */
+    border: none;
+    background: transparent;
+    pointer-events: auto;
+    opacity: 0.95;
+}
+
+/* AI CORE MODAL */
+#ap-log-overlay {
+    position: fixed;
+    top: 100px; right: 20px;
+    width: 300px;
+    background: rgba(10, 15, 20, 0.95);
+    border: 1px solid #00ccff;
+    box-shadow: 0 0 20px rgba(0, 204, 255, 0.2);
+    z-index: 5000;
+    display: none; /* Toggled by JS */
+    flex-direction: column;
+    border-radius: 6px;
+    color: #eee;
+    font-family: 'Share Tech Mono', monospace;
+    backdrop-filter: blur(10px);
+    max-height: 80vh;
+}
+
+.ap-header {
+    padding: 8px;
+    background: rgba(0, 50, 80, 0.5);
+    border-bottom: 1px solid #00ccff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    user-select: none;
+}
+
+.ap-title { color: #00ccff; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+
+.ap-controls { display: flex; gap: 5px; pointer-events: auto; }
+.ap-btn { 
+    background: transparent; border: 1px solid #0077aa; color: #00ccff; 
+    font-size: 10px; cursor: pointer; padding: 2px 5px; 
+    font-family: inherit; box-shadow: none; margin: 0;
+}
+.ap-btn:hover { background: #00ccff; color: #000; }
+
+.ap-body-container { padding: 10px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+
+.ap-status-grid { 
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 11px; 
+    background: rgba(0,0,0,0.3); padding: 5px; border-radius: 4px;
+}
+.ap-stat-row { display: flex; justify-content: space-between; }
+.ap-val { color: #fff; font-weight: bold; }
+
+.ap-log-feed {
+    height: 200px;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid #334455;
+    padding: 5px;
+    font-size: 11px;
+    scroll-behavior: smooth;
+}
+
+.log-entry { margin-bottom: 6px; border-bottom: 1px solid #222; padding-bottom: 4px; }
+.log-meta { display: flex; justify-content: space-between; color: #8899aa; font-size: 9px; margin-bottom: 2px; }
+.log-agent { color: #00ccff; font-weight: bold; }
+.log-msg { color: #ddd; line-height: 1.2; white-space: pre-wrap; }
+
+/* Expanded state */
+.ai-expanded { width: 500px; height: 600px; }
+.ai-expanded .ap-log-feed { flex: 1; height: auto; }
+
+/* ELEVATION CONTROL SLIDER */
+#elevation-control-container {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 250px;
+    width: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    z-index: 100;
+    pointer-events: auto;
+    backdrop-filter: blur(4px);
+}
+
+.el-track {
+    width: 6px;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    position: relative;
+}
+
+.el-center-mark {
+    position: absolute;
+    top: 50%; left: -10px; right: -10px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#el-thumb {
+    position: absolute;
+    left: 50%;
+    top: 50%; /* Start center */
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    background: #00ccff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ccff;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+#el-thumb:active {
+    box-shadow: 0 0 20px #00ffaa;
+    background: #00ffaa;
+}
+
+.el-label {
+    font-family: 'Share Tech Mono';
+    font-size: 10px;
+    color: #00ccff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Adjust dashboard right panel to not overlap slider on small screens */
+@media (max-width: 768px) {
+    #elevation-control-container {
+        right: 10px;
+        height: 200px;
+    }
+}

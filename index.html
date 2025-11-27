@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Web Flight Simulator 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Replaced Leaflet CSS with MapLibre GL CSS -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://esm.sh/three@0.160.0",
+            "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/",
+            "simplex-noise": "https://esm.sh/simplex-noise@4.0.1",
+            "nipplejs": "https://esm.sh/nipplejs@0.10.1",
+            "maplibre-gl": "https://esm.sh/maplibre-gl@3.6.2",
+            "suncalc": "https://esm.sh/suncalc@1.9.0"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="ui-layer"></div>
+    
+    <div id="loading">INITIALIZING ENVIRONMENT...</div>
+    <div id="error-overlay" style="display:none; position:absolute; top:0; left:0; color:red; background:rgba(0,0,0,0.9); z-index:10000; padding:20px; white-space:pre-wrap; font-family:monospace;"></div>
+
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            // Aggressive filtering of MetaMask/Wallet errors
+            if (message && (
+                message.toString().toLowerCase().includes("metamask") || 
+                message.toString().toLowerCase().includes("wallet") ||
+                message.toString().toLowerCase().includes("ethereum")
+            )) {
+                return;
+            }
+
+            const overlay = document.getElementById('error-overlay');
+            const load = document.getElementById('loading');
+            if(load) load.style.display = 'none'; 
+            
+            overlay.style.display = 'block';
+            overlay.textContent += `Error: ${message}\nAt: ${source}:${lineno}:${colno}\n\n`;
+            console.error(error);
+        };
+        
+        window.addEventListener('unhandledrejection', function(event) {
+            const reason = event.reason ? event.reason.toString() : '';
+            
+            // Aggressive filtering of MetaMask/Wallet errors
+            if (reason.toLowerCase().includes("metamask") || 
+                reason.toLowerCase().includes("wallet") ||
+                reason.toLowerCase().includes("ethereum") ||
+                reason.toLowerCase().includes("failed to connect")) {
+                event.preventDefault();
+                return;
+            }
+
+            const overlay = document.getElementById('error-overlay');
+            overlay.style.display = 'block';
+            overlay.textContent += `Promise Rejection: ${reason}\n\n`;
+            console.error(reason);
+        });
+        
+        // Global fallback for mode
+        window.selectedGameMode = 'ATMOSPHERE';
+    </script>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

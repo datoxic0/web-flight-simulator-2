@@ -1,0 +1,13 @@
+/* 
+ * DEPRECATED
+ * 
+ * The contents of this file have been refactored into modular CSS files:
+ * - src/css/ui-dashboard-layout.css (Layout containers)
+ * - src/css/ui-mfd.css (Multifunction Display styles)
+ * - src/css/ui-efb.css (Electronic Flight Bag & Maps)
+ * - src/css/ui-glass.css (PFD & Glass Cockpit elements)
+ * - src/css/ui-vehicle.css (Car & Boat dashboards)
+ * 
+ * This file is kept as a tombstone reference and can be safely deleted.
+ */
+

@@ -1,0 +1,410 @@
+/* Menus */
+.menu-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    pointer-events: auto !important; /* Force clickability */
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+#main-menu {
+    background: radial-gradient(circle at center, #1b2028 0%, #050505 100%);
+}
+
+#pause-menu, #crash-menu, #success-menu {
+    flex-direction: column;
+}
+
+.menu-content {
+    text-align: center;
+    border: 1px solid #30363d;
+    padding: 40px;
+    background: rgba(13, 17, 23, 0.95); /* GitHub Dark Dimmed */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    max-width: 600px;
+    width: 90%;
+    max-height: 95vh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 3001;
+    pointer-events: auto !important; /* Force clickability */
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .menu-content {
+        padding: 20px;
+        width: 95%;
+        max-height: 98vh;
+    }
+    
+    h1 { font-size: 24px; margin-bottom: 15px; letter-spacing: 2px; }
+    
+    #aircraft-selector {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        max-height: 30vh;
+    }
+    
+    .ac-select-btn { padding: 8px; }
+    .ac-name { font-size: 11px; }
+    .ac-desc { font-size: 9px; }
+    
+    /* Stack mode buttons vertically or wrap tightly */
+    #mode-selector {
+        justify-content: center;
+    }
+    #mode-selector .ac-select-btn {
+        min-width: 45%;
+        flex: 0 0 45%;
+    }
+}
+
+h1 {
+    color: #e6edf3;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    font-weight: 800;
+    font-size: 32px;
+    text-shadow: 0 2px 10px rgba(0, 204, 255, 0.3);
+    border-bottom: 2px solid #238636;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+#crash-menu h1 {
+    color: #ff3333;
+    text-shadow: 0 0 15px red;
+}
+
+.credits {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #445566;
+    line-height: 1.6;
+    border-top: 1px solid #223344;
+    padding-top: 15px;
+}
+.credits p { margin: 0; }
+.credits a {
+    color: #58a6ff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.credits a:hover {
+    color: #1f6feb;
+    text-decoration: underline;
+}
+
+/* Encyclopedia */
+.encyclopedia-container {
+    width: 80%;
+    height: 80%;
+    background: rgba(5, 10, 15, 0.95);
+    border: 2px solid #00ccff;
+    box-shadow: 0 0 50px rgba(0, 204, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 3002;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.encyclopedia-header {
+    background: rgba(0, 40, 60, 0.8);
+    padding: 10px 20px;
+    height: 50px;
+    border-bottom: 1px solid #00ccff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.encyclopedia-header h1 { 
+    margin: 0; 
+    font-size: 22px; 
+    color: #fff; 
+    border: none; 
+    padding: 0; 
+    letter-spacing: 2px;
+}
+
+.close-btn {
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid #ff4444;
+    color: #ff4444;
+    font-size: 16px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.close-btn:hover { background: #ff4444; color: white; box-shadow: 0 0 10px #ff4444; }
+
+.encyclopedia-body {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    text-align: left;
+    color: #ccc;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.enc-section {
+    margin-bottom: 40px;
+    border-left: 2px solid #334455;
+    padding-left: 20px;
+}
+
+.enc-title {
+    font-size: 22px;
+    color: #00ccff;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.enc-text {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Customization */
+.customization-panel {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.paint-chip {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.paint-chip:hover { transform: scale(1.2); }
+.paint-chip.selected { box-shadow: 0 0 10px white; transform: scale(1.1); }
+.paint-chip.kb-focus { transform: scale(1.3); box-shadow: 0 0 15px white; }
+
+/* SELECTOR GRID LAYOUT */
+.selector-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#aircraft-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    max-height: 40vh; /* Dynamic height based on viewport */
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+}
+
+/* Highlight vehicles */
+.ac-select-btn[data-cat="GROUND"], .ac-select-btn[data-cat="WATER"] {
+    border-left: 3px solid #d29922;
+}
+
+#aircraft-selector::-webkit-scrollbar {
+    width: 6px;
+}
+#aircraft-selector::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+#aircraft-selector::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 3px;
+}
+#aircraft-selector::-webkit-scrollbar-thumb:hover {
+    background: #58a6ff;
+}
+
+.ac-select-btn {
+    margin: 0; /* Reset global button margin */
+    padding: 12px 10px;
+    width: 100%;
+    font-size: 14px;
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgba(27, 31, 35, 0.04);
+}
+
+.ac-select-btn:hover {
+    background: #30363d;
+    border-color: #8b949e;
+    transform: translateY(-2px);
+}
+
+.ac-select-btn.selected {
+    background: #1f6feb;
+    color: #ffffff;
+    border-color: #1f6feb;
+    box-shadow: 0 0 15px rgba(31, 111, 235, 0.4);
+}
+
+/* Text inside aircraft buttons */
+.ac-name {
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.ac-desc {
+    font-size: 10px;
+    color: #8b949e;
+    display: block;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.ac-select-btn.selected .ac-desc {
+    color: rgba(255,255,255,0.8); 
+}
+
+/* Radio Compact Layout */
+.radio-compact-row {
+    display: flex;
+    align-items: center;
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 5px;
+    margin-top: 5px;
+    gap: 8px;
+}
+
+.radio-nav-btn {
+    background: #30363d;
+    border: none;
+    color: #c9d1d9;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 0; /* Reset base styles */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.radio-nav-btn:hover { background: #58a6ff; color: #000; }
+
+.radio-display-compact {
+    flex: 1;
+    text-align: center;
+    font-family: 'Share Tech Mono';
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffcc00;
+}
+
+.radio-separator {
+    width: 1px;
+    height: 20px;
+    background: #30363d;
+    margin: 0 5px;
+}
+
+.radio-mode-compact {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    color: #8b949e;
+}
+
+.radio-mode-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+/* Mode buttons specifically */
+#mode-selector .ac-select-btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+#airport-select, #destination-select {
+    background: #0d1117;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    padding: 12px;
+    font-family: 'Share Tech Mono';
+    font-size: 14px;
+    width: 100%;
+    margin: 8px 0;
+    text-transform: uppercase;
+    pointer-events: auto;
+    border-radius: 6px;
+    outline: none;
+}
+#airport-select:focus, #destination-select:focus {
+    border-color: #58a6ff;
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+}
+
+/* Specific Button Styles */
+#crash-restart-btn { background: #da3633; color: white; box-shadow: 0 0 20px rgba(218, 54, 51, 0.4); border:none; }
+#crash-restart-btn:hover { background: #f85149; }
+
+#success-continue-btn { background: #238636; color: #fff; box-shadow: 0 0 15px rgba(35, 134, 54, 0.4); }
+#success-continue-btn:hover { background: #2ea043; box-shadow: 0 0 25px rgba(46, 160, 67, 0.6); }
+
+.btn-primary {
+    width: 100%;
+    margin: 5px 0;
+    padding: 15px;
+    font-size: 18px;
+    background: #238636;
+    color: white;
+    border-radius: 6px;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+}
+.btn-primary:hover { background: #2ea043; }
+
+.btn-secondary {
+    background: #21262d;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.btn-secondary:hover { background: #30363d; color: white; }

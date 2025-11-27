@@ -1,0 +1,289 @@
+/* Nav Diagnostics Frame */
+#nav-sys-frame {
+    position: absolute;
+    top: 60px; 
+    right: 20px;
+    width: 260px;
+    background: rgba(5, 15, 25, 0.9);
+    border: 1px solid #00ccff;
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.2);
+    color: #e0e0e0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    z-index: 20;
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.5s;
+}
+
+.frame-header {
+    background: rgba(0, 50, 80, 0.8);
+    color: #00ccff;
+    padding: 6px 10px;
+    font-weight: bold;
+    border-bottom: 1px solid #00ccff;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(0, 204, 255, 0.5);
+}
+
+.frame-body { padding: 10px; }
+
+.nav-section {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #334455;
+    padding-bottom: 10px;
+}
+.nav-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.section-title { font-size: 11px; color: #8899aa; margin-bottom: 5px; text-transform: uppercase; }
+
+.data-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+.data-cell {
+    flex: 1 1 45%;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.3);
+    padding: 2px 5px;
+    border-radius: 2px;
+}
+.data-cell.full-width { flex: 1 1 100%; }
+
+.flight-leg { display: flex; justify-content: space-between; margin: 2px 0; font-size: 12px; }
+.flight-progress-track {
+    height: 4px;
+    background: #333;
+    margin: 5px 0;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Tactical Modal */
+/* OVERHAUL: Floating Window Style */
+#tactical-modal {
+    position: absolute;
+    filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
+    top: 100px;
+    left: 20px;
+    /* EXTREMELY HIGH Z-INDEX to appear over EFB */
+    z-index: 20000 !important; 
+}
+
+.tactical-window {
+    background: #0d1117; 
+    border: 1px solid #30363d;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.5);
+    width: 320px; /* Reduced width */
+    max-width: 90vw;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.tactical-header {
+    background: #161b22;
+    color: #c9d1d9;
+    padding: 4px 8px; /* Reduced padding */
+    height: 28px; /* Reduced height */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 11px; /* Smaller font */
+    border-bottom: 1px solid #30363d;
+    cursor: grab;
+    user-select: none;
+    letter-spacing: 0.5px;
+    box-sizing: border-box;
+}
+.tactical-header:active { cursor: grabbing; }
+
+.tactical-win-controls .win-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #8b949e;
+    font-size: 12px;
+    cursor: pointer;
+    width: 24px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    transition: all 0.2s;
+}
+.tactical-win-controls .win-btn:hover {
+    background: #b31d28;
+    border-color: #b31d28;
+    color: white;
+}
+
+.tactical-body {
+    padding: 0;
+    color: #c9d1d9;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    background: #0d1117;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.tactical-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 15px;
+    border-bottom: 1px solid #21262d;
+    align-items: center;
+}
+.tactical-row:last-child { border-bottom: none; }
+.tactical-row:hover { background: #161b22; }
+
+.t-lbl { color: #8b949e; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.t-val { color: #e0e0e0; font-weight: normal; font-family: monospace; font-size: 13px; }
+
+.tactical-actions {
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    background: #161b22;
+    border-top: 1px solid #30363d;
+}
+
+.tactical-btn {
+    flex: 1;
+    background: #238636;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    color: #ffffff;
+    padding: 8px 4px; /* Tighter padding */
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; /* Smaller text */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: none;
+    white-space: nowrap; /* Prevent wrap */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tactical-btn:hover { background: #2ea043; color: white; box-shadow: none; transform: none; }
+
+.tactical-btn.warn { background: #21262d; color: #f85149; border-color: #30363d; }
+.tactical-btn.warn:hover { background: #b31d28; color: white; border-color: #b31d28; }
+
+/* Marker Hover Label */
+.apt-name-label {
+    text-shadow: 0 0 5px #00ccff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/* Leaflet overrides */
+.leaflet-popup { display: none !important; }
+
+.map-action-btn {
+    background: rgba(0, 50, 100, 0.4);
+    border: 1px solid #00ccff;
+    color: #00ccff;
+    margin-top: 8px;
+    cursor: pointer;
+    font-family: 'Share Tech Mono';
+    font-size: 11px;
+    padding: 6px;
+    width: 100%;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+.map-action-btn:hover { background: #00ccff; color: #000; box-shadow: 0 0 10px #00ccff; }
+
+#radar-screen { 
+    background: #050505; 
+    overflow: hidden; /* Ensure map doesn't spill */
+}
+
+/* Fix Leaflet z-index inside our custom overlay system */
+/* Removed global pane flatten to prevent map markers disappearing under tiles */
+.leaflet-top, .leaflet-bottom { z-index: 1000 !important; }
+
+/* Ensure Plane Icon is on top */
+.plane-map-icon {
+    z-index: 2000 !important;
+}
+
+/* HOLOGRAPHIC INTERFACE (CSS3D) */
+.holo-interface {
+    background: rgba(0, 20, 40, 0.2);
+    border: 2px solid rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+    pointer-events: none; /* Allow pass-through by default */
+}
+
+.holo-interface.interactive {
+    border-color: #00ff00;
+    box-shadow: 0 0 80px rgba(0, 255, 0, 0.2);
+    background: rgba(0, 20, 0, 0.4);
+}
+
+.holo-bar {
+    height: 60px; /* Scaled for visibility in 3D */
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 2px solid #00ccff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    pointer-events: auto; /* Enable clicks on bar */
+}
+
+.holo-label {
+    color: #00ccff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ccff;
+    letter-spacing: 2px;
+}
+
+.holo-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.holo-btn {
+    background: rgba(0, 50, 80, 0.6);
+    border: 1px solid #00ccff;
+    color: #00ccff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.holo-btn:hover {
+    background: #00ccff;
+    color: #000;
+    box-shadow: 0 0 15px #00ccff;
+}
+
+.holo-btn.lock-btn.active {
+    background: #00ff00;
+    color: #000;
+    border-color: #fff;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.holo-frame-container {
+    flex: 1;
+    position: relative;
+    /* Pointer events handled via JS on iframe */
+}

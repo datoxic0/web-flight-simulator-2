@@ -1,0 +1,16 @@
+export const SOUTH_AMERICA = [
+    { name: "São Paulo Guarulhos (GRU)", lat: -23.4356, lon: -46.4731, elevation: 750, heading: 90, continent: "South America" },
+    { name: "Rio de Janeiro Galeão (GIG)", lat: -22.8092, lon: -43.2506, elevation: 9, heading: 100, continent: "South America" },
+    { name: "Brasília Int (BSB)", lat: -15.8692, lon: -47.9208, elevation: 1066, heading: 110, continent: "South America" },
+    { name: "El Dorado Int (BOG)", lat: 4.7016, lon: -74.1469, elevation: 2548, heading: 130, continent: "South America" },
+    { name: "José María Córdova (MDE)", lat: 6.1645, lon: -75.4232, elevation: 2141, heading: 10, continent: "South America" },
+    { name: "Jorge Chávez Int (LIM)", lat: -12.0219, lon: -77.1143, elevation: 34, heading: 150, continent: "South America" },
+    { name: "Santiago Int (SCL)", lat: -33.3930, lon: -70.7858, elevation: 474, heading: 170, continent: "South America" },
+    { name: "Buenos Aires Ezeiza (EZE)", lat: -34.8222, lon: -58.5358, elevation: 20, heading: 110, continent: "South America" },
+    { name: "Jorge Newbery (AEP)", lat: -34.5592, lon: -58.4156, elevation: 5, heading: 130, continent: "South America" },
+    { name: "Mariscal Sucre (UIO)", lat: -0.1292, lon: -78.3575, elevation: 2400, heading: 360, continent: "South America" },
+    { name: "Carrasco Int (MVD)", lat: -34.8384, lon: -56.0308, elevation: 32, heading: 60, continent: "South America" },
+    { name: "Simón Bolívar (CCS)", lat: 10.6012, lon: -66.9913, elevation: 72, heading: 100, continent: "South America" },
+    { name: "El Alto Int (LPB)", lat: -16.5133, lon: -68.1923, elevation: 4061, heading: 100, continent: "South America" },
+    { name: "Silvio Pettirossi (ASU)", lat: -25.2398, lon: -57.5191, elevation: 89, heading: 20, continent: "South America" },
+];

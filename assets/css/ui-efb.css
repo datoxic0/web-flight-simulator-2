@@ -1,0 +1,300 @@
+/* EFB Sidebar */
+.efb-sidebar {
+    width: 320px;
+    min-width: 320px;
+    background: #080a0c; /* Military Dark */
+    border-right: 2px solid #30363d;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    font-family: 'Share Tech Mono', monospace;
+    box-shadow: inset -20px 0 30px rgba(0,0,0,0.8);
+    z-index: 10;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Map Container */
+#radar-screen {
+    flex: 1;
+    background: #000000;
+    position: relative;
+    z-index: 1;
+    pointer-events: auto !important; 
+    min-height: 100px; 
+}
+
+/* TABS */
+.efb-tab-row {
+    display: flex;
+    background: #111418;
+    border-bottom: 2px solid #30363d;
+}
+
+.efb-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-right: 1px solid #30363d;
+    color: #556677;
+    padding: 16px 0;
+    font-family: 'Share Tech Mono';
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.efb-tab:last-child { border-right: none; }
+.efb-tab:hover { background: #1c2128; color: #aabbcc; }
+.efb-tab.active { 
+    background: #080a0c; 
+    color: #00ccff; 
+    box-shadow: inset 0 3px 0 #00ccff;
+}
+
+/* CONTENT */
+.efb-tab-content { 
+    display: none; 
+    flex: 1; 
+    flex-direction: column; 
+    padding: 20px; 
+    overflow-y: auto; 
+    gap: 20px;
+}
+.efb-tab-content.active { display: flex; }
+
+.efb-section-title {
+    color: #00ccff; 
+    font-family: 'Share Tech Mono'; 
+    font-size: 12px; 
+    border-bottom: 1px solid #004466;
+    margin-top: 0; 
+    margin-bottom: 10px; 
+    padding-bottom: 5px; 
+    letter-spacing: 2px; 
+    font-weight: bold;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* TOGGLES */
+.layer-toggles { display: flex; flex-direction: column; gap: 8px; }
+.layer-btn {
+    background: rgba(0, 204, 255, 0.02); 
+    border: 1px solid #223344; 
+    color: #8899aa; 
+    padding: 12px;
+    font-family: 'Share Tech Mono'; 
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+.layer-btn:hover { border-color: #8b949e; }
+.layer-btn.active { background: #1f6feb; color: #ffffff; border-color: #1f6feb; }
+
+.chart-list { display: flex; flex-direction: column; gap: 5px; }
+.chart-item {
+    padding: 12px; background: #161b22; border: 1px solid #30363d; color: #c9d1d9;
+    font-family: 'Share Tech Mono'; font-size: 12px; cursor: pointer; border-radius: 4px;
+    display: flex; justify-content: space-between;
+}
+.chart-item:after { content: '>'; color: #58a6ff; }
+.chart-item:hover { border-color: #58a6ff; background: #21262d; }
+
+.chart-header {
+    background: #161b22; padding: 6px 12px; height: 36px; display: flex;
+    justify-content: space-between; align-items: center; color: white;
+    border-bottom: 1px solid #30363d; box-sizing: border-box;
+}
+.chart-header span#chart-title { font-size: 12px; letter-spacing: 1px; font-family: 'Rajdhani', sans-serif; }
+.chart-header button#chart-close {
+    background: rgba(248, 81, 73, 0.1); color: #f85149; border: 1px solid rgba(248, 81, 73, 0.4);
+    padding: 2px 10px; font-size: 10px; font-weight: 700; height: 22px; border-radius: 4px; cursor: pointer;
+}
+.chart-header button#chart-close:hover { background: #f85149; color: white; }
+
+#efb-flight-info p { margin: 5px 0; border-bottom: 1px solid #222; padding-bottom: 2px; }
+#efb-flight-info b { color: #888; }
+
+.fpl-item.active { background: rgba(88, 166, 255, 0.1); border-left: 2px solid #58a6ff; }
+
+.fpl-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Make FPL items feel interactive */
+.fpl-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+/* NEW EFB ENHANCEMENTS */
+
+.fpl-header-row {
+    display: flex;
+    padding: 8px 15px;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    font-size: 10px;
+    font-weight: bold;
+    color: #8b949e;
+    letter-spacing: 1px;
+}
+.fpl-header-row span { flex: 1; text-align: right; }
+.fpl-header-row span:first-child { text-align: left; flex: 2; }
+
+.fpl-row {
+    display: flex;
+    padding: 12px 15px;
+    border-bottom: 1px solid #21262d;
+    align-items: center;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.fpl-row:hover { background: rgba(255,255,255,0.03); }
+.fpl-row.active { 
+    border-left: 3px solid #00ccff; 
+    background: linear-gradient(90deg, rgba(0, 204, 255, 0.1) 0%, transparent 100%);
+}
+
+.fpl-wpt { flex: 2; display: flex; flex-direction: column; }
+.wpt-id { color: #e6edf3; font-weight: 700; font-size: 14px; font-family: 'Rajdhani'; letter-spacing: 1px; }
+.wpt-name { color: #8b949e; font-size: 9px; text-transform: uppercase; margin-top: 2px; }
+
+.fpl-data { 
+    flex: 1; 
+    text-align: right; 
+    color: #00ccff; 
+    font-size: 13px; 
+    font-family: 'Share Tech Mono'; 
+    font-weight: bold;
+}
+.fpl-data.ete { color: #e6edf3; }
+
+/* Info Grid Layout */
+.efb-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.info-cell {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+}
+.info-cell.full { grid-column: span 3; }
+
+.info-cell label {
+    font-size: 9px;
+    color: #8b949e;
+    margin-bottom: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-cell .value {
+    font-size: 18px;
+    color: #e6edf3;
+    font-weight: 600;
+    font-family: 'Share Tech Mono';
+    letter-spacing: -0.5px;
+}
+.info-cell .value small { font-size: 10px; color: #6e7681; font-weight: normal; margin-left: 2px; }
+
+.cfg-row { display: flex; gap: 8px; margin-top: 2px; }
+.cfg-tag { 
+    padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold;
+    background: #0d1117; color: #484f58; border: 1px solid #21262d;
+    flex: 1; text-align: center; transition: all 0.3s;
+}
+.cfg-tag.on { background: rgba(46, 160, 67, 0.15); color: #3fb950; border-color: rgba(46, 160, 67, 0.4); }
+.cfg-tag.warn { background: rgba(210, 153, 34, 0.15); color: #d29922; border-color: rgba(210, 153, 34, 0.4); }
+.cfg-tag.active { background: rgba(31, 111, 235, 0.15); color: #58a6ff; border-color: rgba(31, 111, 235, 0.4); }
+
+/* ENSURE PLANE IS ON TOP */
+.plane-map-icon-gl {
+    z-index: 9999 !important;
+    position: absolute; /* Fixed positioning conflict */
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+.apt-marker {
+    /* Airport markers need to be on top of everything except plane */
+    z-index: 9500 !important; /* Increased Z-Index */
+    pointer-events: auto !important;
+    cursor: pointer;
+    display: flex !important; /* Ensure flex layout from JS applies */
+    /* Ensure touch targets are large enough */
+    touch-action: none;
+}
+
+/* MapLibre Internal overrides */
+.maplibregl-marker {
+    /* Force all markers to be high z-index in the map context */
+    z-index: 9000 !important; 
+    pointer-events: auto !important;
+}
+
+.maplibregl-canvas-container { z-index: 1; }
+
+/* Fix Map Controls Z-Index */
+.maplibregl-ctrl-top-left,
+.maplibregl-ctrl-top-right,
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right {
+    z-index: 6000 !important;
+    pointer-events: auto !important;
+}
+
+.maplibregl-ctrl-group {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.maplibregl-ctrl-group button {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    color: #c9d1d9 !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 4px !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.maplibregl-ctrl-group button:hover {
+    background-color: #30363d !important;
+    border-color: #58a6ff !important;
+    color: white !important;
+}
+
+.maplibregl-ctrl-icon {
+    transform: scale(0.8); /* Make icons smaller inside the buttons */
+}
+
+#fpl-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+}
+
+

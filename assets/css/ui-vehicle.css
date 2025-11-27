@@ -1,0 +1,182 @@
+/* Vehicle Dashboard (Car/Marine) */
+.dashboard-vehicle {
+    height: 20% !important;
+    padding-bottom: 20px;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Car Cluster */
+.car-cluster {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    background: rgba(0,0,0,0.8);
+    padding: 15px;
+    border-radius: 20px;
+    border: 2px solid #333;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.cluster-dial {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #444;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #222, #000);
+}
+
+.dial-val {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    font-family: 'Share Tech Mono';
+    z-index: 2;
+}
+
+.dial-label {
+    font-size: 10px;
+    color: #888;
+    margin-top: -5px;
+}
+
+.dial-ring {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    border-top-color: #00ccff;
+    border-left-color: #00ccff;
+    transform: rotate(-45deg);
+    opacity: 0.5;
+}
+
+.cluster-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100px;
+}
+
+.gear-indicator {
+    font-size: 40px;
+    font-weight: bold;
+    color: #00ff00;
+    font-family: 'Rajdhani';
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.odometer {
+    font-family: 'Share Tech Mono';
+    background: #111;
+    padding: 2px 5px;
+    border: 1px solid #333;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.car-sys {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(0,0,0,0.8);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.sys-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: #888;
+    font-family: 'Share Tech Mono';
+}
+
+.sys-row .bar {
+    width: 50px;
+    height: 6px;
+    background: #222;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#traction-light {
+    color: #ffaa00;
+    font-weight: bold;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+/* Marine Cluster */
+.dashboard-marine .marine-cluster {
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 20, 40, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #005577;
+    box-shadow: 0 0 20px rgba(0, 100, 255, 0.2);
+}
+
+.marine-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+}
+
+.m-val {
+    font-size: 36px;
+    color: #00ffff;
+    font-family: 'Share Tech Mono';
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.m-lbl {
+    font-size: 12px;
+    color: #0088aa;
+    font-weight: bold;
+}
+
+.marine-compass {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #0088aa;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #001122;
+}
+
+#marine-hdg-needle {
+    position: absolute;
+    top: 10px; left: 38px;
+    width: 4px; height: 30px;
+    background: #ff3333;
+    transform-origin: bottom center;
+    z-index: 1;
+}
+
+#marine-hdg-val {
+    color: white;
+    font-family: 'Share Tech Mono';
+    font-size: 14px;
+    z-index: 2;
+    background: rgba(0,0,0,0.5);
+    padding: 2px;
+}
+
+
+```

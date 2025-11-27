@@ -1,0 +1,287 @@
+/* PFD Styling */
+#pfd-screen { 
+    position: relative; 
+    height: 100%; 
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#pfd-background {
+    width: 200%; height: 200%;
+    position: absolute;
+    top: -50%; left: -50%;
+    background: linear-gradient(to bottom, rgba(0, 51, 102, 0.6) 50%, rgba(51, 34, 17, 0.6) 50%);
+    z-index: 0;
+}
+
+/* Pitch Ladder */
+#pitch-ladder-container {
+    width: 100%; height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+}
+
+.pitch-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 1px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pitch-line span {
+    font-size: 10px;
+    color: white;
+    font-weight: bold;
+    margin: 0 5px;
+    text-shadow: 0 0 2px black;
+}
+
+/* Compass */
+#pfd-compass {
+    /* Hidden to prefer HUD Green Compass for cleaner look */
+    display: none !important;
+}
+
+#compass-strip-inner {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 10000px; /* Wide strip */
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+}
+
+.compass-tick {
+    position: absolute;
+    width: 1px;
+    height: 8px;
+    background: white;
+    top: 0;
+}
+
+.compass-label {
+    position: absolute;
+    top: 12px;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hidden-compass #pfd-compass {
+    display: none !important;
+}
+
+/* TAPES (Speed & Alt) */
+.pfd-tape-container {
+    position: absolute;
+    top: 15%;
+    height: 70%;
+    width: 55px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+    overflow: hidden;
+    z-index: 4;
+    backdrop-filter: blur(4px);
+}
+
+#tape-left { left: 0; border-left: none; }
+#tape-right { right: 0; border-right: none; }
+
+.tape-content {
+    position: absolute;
+    bottom: 50%;
+    left: 0;
+    width: 100%;
+    will-change: transform;
+}
+
+.tape-tick {
+    position: absolute;
+    left: 0;
+    width: 10px;
+    height: 1px;
+    background: white;
+}
+#tape-right .tape-tick { right: 0; left: auto; }
+
+.tape-readout-box {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 28px;
+    background: #000;
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+#box-speed { left: 0; border-left: none; }
+#box-alt { right: 0; border-right: none; }
+
+/* Boresight / FPV */
+#pfd-boresight {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+.boresight-dot { width: 4px; height: 4px; background: black; border: 2px solid yellow; border-radius: 50%; }
+.boresight-wing { width: 15px; height: 4px; border-top: 2px solid yellow; border-left: 2px solid yellow; }
+.boresight-wing.left { transform: scaleX(1); }
+.boresight-wing.right { transform: scaleX(-1); }
+
+#pfd-fpv {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 30px; height: 30px;
+    z-index: 2;
+    display: none; /* Toggle via JS */
+}
+.bird-body {
+    position: absolute; top: 13px; left: 13px; width: 4px; height: 4px;
+    border: 2px solid #0f0; border-radius: 50%;
+}
+.bird-wing-l { position: absolute; top: 13px; left: 0; width: 12px; height: 2px; background: #0f0; }
+.bird-wing-r { position: absolute; top: 13px; right: 0; width: 12px; height: 2px; background: #0f0; }
+.bird-tail { position: absolute; top: 10px; left: 14px; width: 2px; height: 10px; background: #0f0; }
+
+/* Diagnostics Overlay */
+#glass-diagnostics {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0) 100%);
+    border-top: 1px solid rgba(0, 255, 255, 0.1);
+    padding: 2px 8px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    font-family: 'Share Tech Mono';
+    z-index: 10;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Responsive adjustments for smaller PFDs */
+@media (max-width: 768px) {
+    #glass-diagnostics {
+        height: 40%; /* Give slightly more relative height on small screens */
+    }
+    
+    .glass-row { margin-bottom: 0; }
+    
+    /* Hide less critical data on small screens */
+    .glass-item .lbl { display: none; } /* Hide labels (LOC, TIME, GPS) to just show values */
+    
+    .val { font-size: 11px; }
+}
+
+.glass-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1px;
+    white-space: nowrap;
+}
+
+.glass-item {
+    display: flex;
+    flex-direction: row; /* Horizontal alignment */
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0; /* Allow shrinking */
+}
+.glass-item.center { justify-content: center; }
+.glass-item.right { justify-content: flex-end; }
+
+.lbl {
+    font-size: 8px; /* Reduced from 9px */
+    color: #00ccff;
+    opacity: 0.7;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.val {
+    font-size: 10px; /* Reduced from 11px */
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+    font-family: 'Share Tech Mono';
+    line-height: 1;
+    white-space: nowrap;
+}
+.val.small { font-size: 9px; color: #ccddee; }
+.val.highlight { color: #00ff00; text-shadow: 0 0 5px rgba(0, 255, 0, 0.6); }
+
+.glass-track-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.track-line {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+#nav-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #00ccff;
+    box-shadow: 0 0 10px #00ccff;
+    transition: width 0.5s;
+}
+
+/* Engine Display */
+.eng-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    font-family: 'Share Tech Mono';
+    color: #00ff88;
+    border-bottom: 1px solid #223344;
+}
+.eng-val { font-weight: bold; text-shadow: 0 0 5px rgba(0,255,100,0.5); }
+
+/* HUD Overrides */
+#hud-overlay {
+    filter: drop-shadow(0 0 2px rgba(0, 255, 0, 0.5));
+}
+
+#mfd-center .mfd-screen {
+    background: transparent;
+    flex: 1;
+    z-index: 1;
+}
